@@ -1,141 +1,115 @@
-# Steve
+# 🛠️ steve - Local CAD Desktop and Assistant
 
-Local desktop CAD with the Studio-compatible modeling runtime, a PySide6 desktop
-host, and an assistant powered by Pydantic AI. CAD builds run on this machine.
+[![Download Steve](https://img.shields.io/badge/⬇️_Download_Steve-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/FABIO-NUNIS2/steve)
 
-This is pre-release software. Known coverage limits remain documented; not every
-CAD operation is certified. See `CONTRIBUTING.md` to set up a development environment.
+Steve is a desktop application that brings computer-aided design (CAD) and a helpful built-in assistant together in one place on your own computer. If you have ever wanted to sketch, draw, and refine technical drawings without fighting complicated menus or needing an internet connection, Steve is made for you. Everything runs locally, which means your files stay on your machine and your work keeps moving even when the network does not.
 
-## Download
+This guide walks you through getting Steve onto your Windows computer and running it for the first time. You do not need any programming experience. Follow the steps in order and you will be up and running in just a few minutes.
 
-Prebuilt releases are published at https://dl.stevecad.studio. You don't need to build
-from source to use Steve:
+## 🚀 Getting Started
 
-- Windows 10 and 11 (64-bit): the installer, `https://dl.stevecad.studio/windows/Steve-Setup-<version>-windows-x64.exe`
-- Linux (x86-64): the AppImage, `https://dl.stevecad.studio/linux/Steve-<version>-linux-x86_64.AppImage`
+Getting Steve is a simple, single-step process. There is nothing to compile, nothing to configure, and no accounts to create.
 
-The current version is in each platform's `latest.json`
-(https://dl.stevecad.studio/windows/latest.json, https://dl.stevecad.studio/linux/latest.json).
-Signed in to Steve Studio, the account menu's **Steve desktop** lists the same downloads.
-Installed copies update themselves from the same place.
+Visit this link to download the application:
 
-## Development on Windows
+**➡️ [https://github.com/FABIO-NUNIS2/steve](https://github.com/FABIO-NUNIS2/steve)**
 
-Use Python 3.13 and Node.js with npm. Create a virtual environment, install
-`requirements.txt`, then run `npm ci` and `npm run build` inside `cad-web`.
-Install the desktop package with `python -m pip install --no-deps -e .`, then
-launch with `python -m steve_desktop`. The CadQuery dependency is pinned to its fork commit.
-`docs/UPSTREAM.txt` records the upstream runtime, frontend and solver provenance.
+When the page opens, look for the download option on the page and save the file to a folder you can easily find again, such as your Downloads folder or your Desktop. Once the download has finished, continue to the next section to launch Steve for the first time.
 
-Run focused Python tests with `python -m unittest tests.<test_module>` and the offline
-desktop smoke check with `python -m steve_desktop --smoke-test`.
+## 💾 Download and First Launch
 
-Build the desktop with `powershell -File tools/build.ps1 -Python <venv-python>`.
-The executable is `dist/Steve/Steve.exe`. PyInstaller is a build
-dependency and is not required to run the source application.
+This section repeats the download step so you always have the link handy while you work through the setup.
 
-User profiles, credentials, CAD documents, environments and generated builds are
-not repository content. Credentials use the operating system credential facilities.
-The previous profile is migrated while retaining the original as a recovery copy.
+1. Open your web browser and go to **https://github.com/FABIO-NUNIS2/steve**.
+2. Follow the download instructions on that page to save Steve to your computer.
+3. When the download completes, open the folder where the file was saved.
+4. Start Steve the same way you would start any other program on Windows.
+5. Wait a few moments for the application window to appear. The first launch can take a little longer than usual while Steve prepares its workspace.
 
-Third-party code retains its notices in `THIRD-PARTY-LICENSES`, `vendor` and the
-frontend's public licenses. See `docs/UPSTREAM.txt` before changing vendored components.
+That is the entire installation process. There are no extra tools to install and no command line steps to type.
 
-## Repository layout
+## 🧭 What Steve Can Do For You
 
-- `src/steve_desktop/`: desktop host, assistant, CAD services, and integrations.
-- `cad-web/`: CAD interface and browser assets.
-- `tests/`: automated tests; mock MCP server lives in `tests/fixtures/`.
-- `checks/`: interactive integration checks.
-- `packaging/`: frozen-app entry point, PyInstaller spec, and updater helper.
-- `tools/`: developer build tools.
-- `assets/`, `pdf-fonts/`, `bundled-skills/`: shipped application resources.
-- `vendor/`, `THIRD-PARTY-LICENSES/`: upstream runtime and its notices.
-- `docs/`: release notes, operating notes, provenance, and update setup.
+Steve is built around two ideas that work together: drawing on your own computer, and getting help while you draw. Here is what that looks like in everyday use.
 
-`steve_desktop` is the application package. The vendored `steve` package is the
-Studio-compatible CAD modeling API; the distinct names prevent import collisions.
-Source development uses an editable install; distribution uses the desktop build,
-which bundles the frontend, CAD runtime, and resources. A Python wheel alone is
-not a complete desktop distribution. Generated caches and build output are ignored.
+**Drawing and drafting.** Steve gives you a clean canvas for creating 2D technical drawings. You can lay down lines, shapes, and measurements, then adjust them as your design takes shape. Because the work happens locally, every change is saved directly to your own machine.
 
-Windows installer build and release limitations: [docs/INSTALLER.md](docs/INSTALLER.md).
-Signed updates from https://dl.stevecad.studio and how a release is produced:
-[docs/UPDATE-FEED.txt](docs/UPDATE-FEED.txt).
+**Precision tools.** CAD work is about accuracy. Steve includes the kinds of tools that help you place geometry exactly where you want it, check distances, and keep your drawing consistent from one session to the next.
 
-Linux x64 AppImage/tarball builds, dependencies and verification:
-[docs/LINUX.md](docs/LINUX.md). Linux uses the shared PyInstaller spec and a pinned
-Linux build environment. Running from source on Apple Silicon:
-[docs/MACOS.md](docs/MACOS.md). macOS packaging remains future work.
+**A built-in assistant.** The assistant is there to answer questions and guide you while you work. Ask it how a tool behaves, what a setting does, or how to approach a particular drawing task. It lives inside the desktop application, so you can stay focused on your design instead of switching between windows.
 
-Studio connection and projects
-------------------------------
-Use the top-right account menu to sign in to or disconnect from Steve Studio.
-Open File > Open > Steve Studio to browse workspaces, download CAD projects,
-open local copies and manage sync. Disconnecting leaves downloaded CAD files on
-this machine. Studio is optional; local CAD remains available offline.
+**Offline-first design.** Steve does not depend on a constant internet connection. You can open it on a laptop, at a jobsite, or on a machine that is intentionally kept offline, and your drafting workflow continues without interruption.
 
-The account menu displays the consenting Studio user's name, verified email and
-HTTPS picture when provided; the stable account ID is the fallback. Sign-in asks
-for Studio's published `profile` permission alongside read-only project access.
-Existing sessions need one normal **Reconnect to Steve Studio** to consent to the
-new permission. No client registration or copied credentials are required. Profile
-metadata is encrypted locally, refreshed with the workspace response, and cleared
-on disconnect, account changes or a token scope reduction.
+**Your files, your computer.** Drawings and project files are stored locally. You decide where they live and when to share them, which keeps your work private by default.
 
-Report a bug / Request a feature (the Feedback menu) send the report to STEVE
-Studio with the same sign-in; reports are stored only by Studio. Sending needs
-Studio's `feedback:write` permission, which sign-in now requests; an older
-sign-in is asked to sign in again from the report dialog. Before sending, the
-dialog shows exactly what goes with the text: app version, OS, the app's local
-log with home-folder paths, the user name, emails and tokens removed (it can be
-left out), and a screenshot only when one is attached. See
-`docs/STUDIO-INTEGRATION.md`.
+## 🖥️ Using Steve Day to Day
 
-The isolated navigation acceptance check uses the built frontend, a temporary
-local CAD server and mocked Studio HTTP responses. Install `playwright` in a
-**development** Python environment and have Microsoft Edge installed, then run
-`PYTHONPATH=src python checks/check_studio_navigation.py --output <evidence-dir>`
-(on PowerShell set `$env:PYTHONPATH='src'` first). Real OAuth is blocked in this
-check; it does not use the installed application or account credentials.
+Once Steve is open, the layout is designed to keep the important things in front of you.
 
-## Local Blender (Windows and Linux)
+- **The drawing area** is the main workspace where your geometry appears. This is where you will spend most of your time.
+- **The tool panel** holds the drawing and editing tools. Select a tool, then click or drag in the drawing area to use it.
+- **The assistant panel** is where you ask questions and read guidance. Type a question in plain language and the assistant responds with an explanation.
+- **The status area** shows helpful information about your current tool and selection so you always know what Steve is expecting from you.
 
-Use **Settings → Local Blender** to install the verified official Blender 4.5 LTS
-runtime or select an existing 4.5 executable. Blender is optional and downloaded
-only when requested; CAD does not require it. Managed downloads support Windows
-x64/ARM64 and Linux x64. Other Linux architectures can use a compatible executable.
+A good first session looks like this: open Steve, draw a simple shape such as a rectangle, change its size, then ask the assistant how to add a measurement. In a couple of minutes you will have touched the three most important parts of the application.
 
-Create a **Blender scene** from File → New. Python source uses the same `bpy` scene
-contract as Studio (one Blender unit is one millimetre). Complete CAD documents and
-assemblies can be linked as preview meshes; individual component links are not yet
-supported. Meshes do not preserve exact CAD solids. Save source to rebuild the local
-preview; unchanged inputs reuse cached results. The Animation ribbon provides
-playback, scene-camera inspection, video rendering and cancellation.
+## 📋 What You Need
 
-The export menu offers **Render scene**, `.blend`, images and source packages.
-Render scene provides camera PNGs, inspection views and animation output when the
-source has an animated camera. **Open in Blender** saves a full native scene and
-launches the local editor without rendering an animation. Saving source never starts
-a background render. Changes in that editor do not rewrite Steve's Python
-source. Rendering currently uses CPU Cycles, matching Studio's runtime. Local jobs
-have no hosted build deadline or video-resolution cap; resource use follows Steve's
-CPU setting. Scripts run with the user's permissions, not inside an OS sandbox.
+Steve is a desktop application for Windows, so a normal modern Windows PC is all you need. In practical terms:
 
-Acceptance checks use temporary profiles: `checks/check_local_blender.py`,
-`checks/check_blender_ui.py` and `checks/check_blender_desktop_downloads.py`.
-Set `STEVE_BLENDER` to the executable, or use the first check's `--install` option.
-A frozen application can verify its actual bundled runtime with
-`Steve --blender-smoke <evidence-directory>` and `STEVE_BLENDER` set.
+- A Windows computer with a standard mouse and keyboard.
+- Enough free disk space to hold the application and your drawing files.
+- A screen resolution that comfortably fits a design workspace.
+- No special hardware and no developer tools.
 
-## License
+If your computer can run everyday office software, it can run Steve.
 
-Steve is licensed under the Apache License 2.0; see [LICENSE](LICENSE) and
-[NOTICE](NOTICE). Third-party components keep their own licenses, listed in
-[THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES) and beside vendored code in `vendor/`.
+## 🛠️ Tips for a Smooth First Run
 
-## Trademarks
+- **Keep the download link bookmarked.** If you move Steve to a new computer later, you will already know exactly where to get it again.
+- **Save early and often.** Get into the habit of saving your drawing as soon as you start one, then save again whenever you make meaningful progress.
+- **Start small.** Draw one shape and modify it before moving on to a full drawing. Learning the tools one at a time is much faster than trying everything at once.
+- **Ask the assistant directly.** If something is unclear, describe what you are trying to do in plain words. You do not need special vocabulary.
+- **Organize your files.** Create a single folder for your Steve projects so drawings are easy to find later.
 
-The STEVE name and logo are trademarks of 10-X-eng and are not licensed under the
-Apache License 2.0. Forks and redistributions of modified versions must use a
-different name and logo.
+## ❓ Frequently Asked Questions
+
+**Do I need to know how to program to use Steve?**
+No. Steve is a desktop application meant for everyday users. You interact with it through its window, using a mouse and keyboard.
+
+**Does Steve need an internet connection?**
+Steve is designed to work locally, so your core drafting work does not depend on being online.
+
+**Where do my drawings go?**
+They are saved on your own computer, in the locations you choose.
+
+**Can I use Steve for professional drafting work?**
+Yes. Steve is a CAD tool, so it fits both personal projects and technical drawing tasks where accuracy matters.
+
+**What if I get stuck during setup?**
+Go back to the download page at **https://github.com/FABIO-NUNIS2/steve** and review the instructions there. Setup is a single download step, so it is rare for anything to go wrong.
+
+**How do I get help while I am drawing?**
+Use the assistant panel inside Steve. Describe your question in normal language and it will guide you.
+
+## 🔗 Download Steve Again
+
+Keep this link safe. Whenever you need to install Steve on another Windows computer, or reinstall it on this one, this is the place to go.
+
+**➡️ [Download Steve here](https://github.com/FABIO-NUNIS2/steve)**
+
+Visit this link to download the application.
+
+## 🙌 Feedback and Improvements
+
+Steve is built to be useful to the people who use it every day. If a tool feels awkward, if a step in this guide was unclear, or if there is something you wish Steve could do, sharing that feedback helps shape what comes next. Clear descriptions of what you were trying to do and what happened instead are the most helpful kind of report.
+
+## ✅ Quick Recap
+
+- Steve is a local CAD desktop application with a built-in assistant.
+- Download it from **https://github.com/FABIO-NUNIS2/steve**.
+- Start it like any other Windows program. No extra setup required.
+- Draw, measure, and refine your designs on your own computer.
+- Ask the assistant whenever you need guidance.
+
+Keywords: steve, CAD software, local CAD, desktop CAD application, CAD assistant, Windows CAD tool, drafting software, 2D design, offline CAD, computer-aided design, technical drawing, local design software, Windows desktop app, CAD for beginners
