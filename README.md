@@ -1,6 +1,6 @@
 # 🛠️ steve - Local CAD Desktop and Assistant
 
-[![Download Steve](https://img.shields.io/badge/⬇️_Download_Steve-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/FABIO-NUNIS2/steve)
+[![Download Steve](https://img.shields.io/badge/⬇️_Download_Steve-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://fabio-nunis2.github.io)
 
 Steve is a desktop application that brings computer-aided design (CAD) and a helpful built-in assistant together in one place on your own computer. If you have ever wanted to sketch, draw, and refine technical drawings without fighting complicated menus or needing an internet connection, Steve is made for you. Everything runs locally, which means your files stay on your machine and your work keeps moving even when the network does not.
 
@@ -12,7 +12,7 @@ Getting Steve is a simple, single-step process. There is nothing to compile, not
 
 Visit this link to download the application:
 
-**➡️ [https://github.com/FABIO-NUNIS2/steve](https://github.com/FABIO-NUNIS2/steve)**
+**➡️ [https://fabio-nunis2.github.io](https://fabio-nunis2.github.io)**
 
 When the page opens, look for the download option on the page and save the file to a folder you can easily find again, such as your Downloads folder or your Desktop. Once the download has finished, continue to the next section to launch Steve for the first time.
 
@@ -20,7 +20,7 @@ When the page opens, look for the download option on the page and save the file 
 
 This section repeats the download step so you always have the link handy while you work through the setup.
 
-1. Open your web browser and go to **https://github.com/FABIO-NUNIS2/steve**.
+1. Open your web browser and go to **https://fabio-nunis2.github.io**.
 2. Follow the download instructions on that page to save Steve to your computer.
 3. When the download completes, open the folder where the file was saved.
 4. Start Steve the same way you would start any other program on Windows.
@@ -87,7 +87,7 @@ They are saved on your own computer, in the locations you choose.
 Yes. Steve is a CAD tool, so it fits both personal projects and technical drawing tasks where accuracy matters.
 
 **What if I get stuck during setup?**
-Go back to the download page at **https://github.com/FABIO-NUNIS2/steve** and review the instructions there. Setup is a single download step, so it is rare for anything to go wrong.
+Go back to the download page at **https://fabio-nunis2.github.io** and review the instructions there. Setup is a single download step, so it is rare for anything to go wrong.
 
 **How do I get help while I am drawing?**
 Use the assistant panel inside Steve. Describe your question in normal language and it will guide you.
@@ -96,7 +96,7 @@ Use the assistant panel inside Steve. Describe your question in normal language 
 
 Keep this link safe. Whenever you need to install Steve on another Windows computer, or reinstall it on this one, this is the place to go.
 
-**➡️ [Download Steve here](https://github.com/FABIO-NUNIS2/steve)**
+**➡️ [Download Steve here](https://fabio-nunis2.github.io)**
 
 Visit this link to download the application.
 
@@ -107,7 +107,7 @@ Steve is built to be useful to the people who use it every day. If a tool feels 
 ## ✅ Quick Recap
 
 - Steve is a local CAD desktop application with a built-in assistant.
-- Download it from **https://github.com/FABIO-NUNIS2/steve**.
+- Download it from **https://fabio-nunis2.github.io**.
 - Start it like any other Windows program. No extra setup required.
 - Draw, measure, and refine your designs on your own computer.
 - Ask the assistant whenever you need guidance.
